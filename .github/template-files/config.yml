@@ -22,10 +22,6 @@ conda/infrastructure:
     with:
       tests_workflow: Test
 
-  # remove check-authors workflow if it has already been synced
-  - dst: .github/workflows/check-authors.yml
-    remove: true
-
   # [optional] keep .authors.yml current (weekly PR)
   - src: templates/workflows/prepare-authors.yml
     dst: .github/workflows/prepare-authors.yml
@@ -33,7 +29,6 @@ conda/infrastructure:
   # [optional] stale bot workflows
   # - .github/workflows/stale.yml
   # - .github/workflows/lock.yml
-
   # [optional] general processes for the conda org
   - src: templates/HOW_WE_USE_GITHUB.md
     dst: HOW_WE_USE_GITHUB.md
@@ -74,11 +69,11 @@ conda/infrastructure:
   - src: templates/releases/RELEASE_ON_DEMAND.md
     dst: RELEASE.md
     with:
-  #     canary_channel: https://anaconda.org/conda-canary
-  #     # CalVer placeholders
-  #     placeholder: YY.MM.MICRO
-  #     placeholder_x: YY.MM.x
-  #     # SemVer placeholders
+      #     canary_channel: https://anaconda.org/conda-canary
+      #     # CalVer placeholders
+      #     placeholder: YY.MM.MICRO
+      #     placeholder_x: YY.MM.x
+      #     # SemVer placeholders
       placeholder: MAJOR.MINOR.PATCH
   #     placeholder_x: MAJOR.MINOR.x
   - src: templates/releases/rever.xsh
