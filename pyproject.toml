@@ -60,7 +60,7 @@ conda = ">=26.1"
 conda-index = ">=0.13.0"
 conda-package-streaming = ">=0.11"
 packaging = "*"
-unearth = "*"
+unearth = ">=0.19.0"  # 0.19 migrates to httpx2
 python-build = "*"
 python-installer = ">=1.0"
 platformdirs = "*"
