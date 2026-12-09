@@ -1,4 +1,7 @@
-from conda_pypi.main import run_conda_cli, run_conda_install
+import logging
+from types import SimpleNamespace
+
+from conda_pypi.main import notify_conda_pypi_tip, run_conda_cli, run_conda_install
 
 
 def test_run_conda_cli(mocker):
@@ -60,3 +63,22 @@ def test_run_conda_install(mocker):
         "numpy",
         "scipy",
     )
+
+
+def test_ensure_correct_warning_message_link(caplog, monkeypatch, tmp_path):
+    """
+    Ensure the warning message contains the correct link
+    """
+    # conda's logging setup (run by earlier CLI-driven tests) sets propagate=False
+    # on the "conda" logger, which would keep records from reaching caplog's
+    # root-logger handler.
+    monkeypatch.setattr(logging.getLogger("conda"), "propagate", True)
+    caplog.set_level(logging.WARNING)
+    links = [SimpleNamespace(name="pip")]
+    unlinks = []
+    link_name = "https://docs.conda.io/projects/conda/en/stable/conda-pypi.html"
+
+    notify_conda_pypi_tip(tmp_path, link_precs=links, unlink_precs=unlinks)
+
+    assert len(caplog.records) == 1
+    assert link_name in caplog.records[0].msg
