@@ -1,6 +1,6 @@
 from types import SimpleNamespace
 
-from conda_pypi.main import run_conda_cli, run_conda_install, notify_conda_pypi_tip
+from conda_pypi.main import notify_conda_pypi_tip, run_conda_cli, run_conda_install
 
 
 def test_run_conda_cli(mocker):
