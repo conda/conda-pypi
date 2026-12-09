@@ -70,7 +70,7 @@ def test_ensure_correct_warning_message_link(caplog, tmp_path):
     """
     links = [SimpleNamespace(name="pip")]
     unlinks = []
-    link_name = "https://conda.org/go/conda-pypi"
+    link_name = "https://docs.conda.io/projects/conda/en/stable/conda-pypi.html"
 
     notify_conda_pypi_tip(tmp_path, link_precs=links, unlink_precs=unlinks)
 
