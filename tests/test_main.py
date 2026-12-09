@@ -1,4 +1,6 @@
-from conda_pypi.main import run_conda_cli, run_conda_install
+from types import SimpleNamespace
+
+from conda_pypi.main import run_conda_cli, run_conda_install, notify_conda_pypi_tip
 
 
 def test_run_conda_cli(mocker):
@@ -60,3 +62,17 @@ def test_run_conda_install(mocker):
         "numpy",
         "scipy",
     )
+
+
+def test_ensure_correct_warning_message_link(caplog, tmp_path):
+    """
+    Ensure the warning message contains the correct link
+    """
+    links = [SimpleNamespace(name="pip")]
+    unlinks = []
+    link_name = "https://conda.org/go/conda-pypi"
+
+    notify_conda_pypi_tip(tmp_path, link_precs=links, unlink_precs=unlinks)
+
+    assert len(caplog.records) == 1
+    assert link_name in caplog.records[0].msg
