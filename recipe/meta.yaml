@@ -31,12 +31,14 @@ requirements:
     - python
     - conda >=26.1.0
     - packaging
-    - unearth
+    - unearth >=0.19.0
     - python-build
     - python-installer >=1.0
     - platformdirs
-    - conda-index >=0.12.0
+    - conda-index >=0.13.0
     - conda-package-streaming
+  run_constrained:
+    - certifi >=2026.10.19
 
 test:
   requires:

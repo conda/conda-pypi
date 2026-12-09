@@ -3,7 +3,7 @@
 version: 2
 updates:
   - package-ecosystem: github-actions
-    directory: /.github/workflows
+    directories: ["/.github/workflows"]
     schedule:
       interval: weekly
     groups:
@@ -14,6 +14,7 @@ updates:
       default-days: 7
       exclude:
         - conda/actions
+        - conda/actions/*
   - package-ecosystem: pre-commit
     directory: /
     schedule:

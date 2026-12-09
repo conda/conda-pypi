@@ -16,4 +16,4 @@
 
 ### Other
 
-* Switch the recipe back to Python noarch since the `EXTERNALLY_MANAGED` file isn't currently being used. (#518)
+* Update to unearth >= 0.19 to use httpx2. (#596)
