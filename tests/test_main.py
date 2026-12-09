@@ -1,3 +1,4 @@
+import logging
 from types import SimpleNamespace
 
 from conda_pypi.main import notify_conda_pypi_tip, run_conda_cli, run_conda_install
@@ -68,6 +69,7 @@ def test_ensure_correct_warning_message_link(caplog, tmp_path):
     """
     Ensure the warning message contains the correct link
     """
+    caplog.set_level(logging.WARNING)
     links = [SimpleNamespace(name="pip")]
     unlinks = []
     link_name = "https://docs.conda.io/projects/conda/en/stable/conda-pypi.html"
