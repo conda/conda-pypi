@@ -65,10 +65,14 @@ def test_run_conda_install(mocker):
     )
 
 
-def test_ensure_correct_warning_message_link(caplog, tmp_path):
+def test_ensure_correct_warning_message_link(caplog, monkeypatch, tmp_path):
     """
     Ensure the warning message contains the correct link
     """
+    # conda's logging setup (run by earlier CLI-driven tests) sets propagate=False
+    # on the "conda" logger, which would keep records from reaching caplog's
+    # root-logger handler.
+    monkeypatch.setattr(logging.getLogger("conda"), "propagate", True)
     caplog.set_level(logging.WARNING)
     links = [SimpleNamespace(name="pip")]
     unlinks = []
