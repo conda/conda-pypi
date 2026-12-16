@@ -1,3 +1,0 @@
-### Bug fixes
-
-* Suppress conda-pypi tip when conda-pypi is already configured as an effective channel. (#586)

@@ -2,6 +2,37 @@
 
 [//]: # (current developments)
 
+## 26.12.0 (2026-12-16)
+
+### Bug fixes
+
+* Install editable package archives offline in a separate conda process, preventing background repodata prefetches from racing temporary-cache cleanup and preserving the caller's conda configuration. (#565)
+* Suppress conda-pypi tip when conda-pypi is already configured as an effective channel. (#586)
+
+### Docs
+
+* Explain that `conda install` uses conda package names, and add troubleshooting for `PackagesNotFoundInChannelsError`. The docs now make the `conda-pypi` channel the main path and keep `conda pypi install` for editable installs and custom indexes. (#537 via #567)
+
+### Other
+
+* Add python 3.15 to the ci matrix for tests and builds. (#579)
+* Update to unearth >= 0.19 to use httpx2. (#596)
+* Update the link to use docs.conda.io for redirects instead of bit.ly (#598)
+
+### Contributors
+
+* @ayushmishra-18 made their first contribution in <https://github.com/conda/conda-pypi/pull/586>
+* @conda-bot
+* @danyeaw
+* @dependabot[bot]
+* @dholth
+* @jezdez
+* @kenodegard
+* @pre-commit-ci[bot]
+* @soapy1
+* @travishathaway
+
+
 ## 0.13.1 (2026-10-21)
 
 ### Enhancements
