@@ -19,7 +19,7 @@ conda/infrastructure:
   - src: templates/workflows/prepare-release.yml
     dst: .github/workflows/prepare-release.yml
     with:
-      tests_workflow: Test
+      on_demand: true
 
   # [optional] keep .authors.yml current (weekly PR)
   - src: templates/workflows/prepare-authors.yml
