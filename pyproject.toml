@@ -33,7 +33,7 @@ dependencies = [
   "conda-index >=0.13.0",
   "conda-package-streaming >=0.11",
   "installer >=1.0",
-  "packaging",
+  "packaging >=22",  # canonicalize_version(strip_trailing_zero=...)
   "platformdirs",
   "unearth",
 ]
@@ -55,7 +55,7 @@ python = ">=3.11"
 conda = ">=26.1"
 conda-index = ">=0.13.0"
 conda-package-streaming = ">=0.11"
-packaging = "*"
+packaging = ">=22"
 unearth = ">=0.19.0"  # 0.19 migrates to httpx2
 python-build = "*"
 python-installer = ">=1.0"

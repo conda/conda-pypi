@@ -20,7 +20,11 @@ from packaging.specifiers import SpecifierSet
 from conda_pypi import __version__
 from conda_pypi.name_mapping import conda_to_pypi_name, pypi_to_conda_name
 from conda_pypi.pypi_metadata import python_depend_from_requires_python
-from conda_pypi.specifiers import specifier_bounds_to_conda, specifier_bounds_to_pep440
+from conda_pypi.specifiers import (
+    canonical_version,
+    specifier_bounds_to_conda,
+    specifier_bounds_to_pep440,
+)
 
 log = logging.getLogger(__name__)
 
@@ -227,6 +231,8 @@ class CondaMetadata:
             pypi_to_conda_name_mapping,
         )
         version = getattr(distribution, "version", None) or distribution.metadata.get("version")
+        if version:
+            version = canonical_version(version)
 
         package_record = PackageRecord(
             build_number=build_number,

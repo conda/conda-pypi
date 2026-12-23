@@ -15,7 +15,7 @@ from .markers import (
     extract_marker_condition_and_extras,
 )
 from .name_mapping import pypi_to_conda_name
-from .specifiers import specifier_bounds_to_conda
+from .specifiers import canonical_version, specifier_bounds_to_conda
 
 log = logging.getLogger(__name__)
 
@@ -95,11 +95,15 @@ def pypi_to_repodata(
     python_requires = pypi_info.get("requires_python")
     depends_list.append(python_depend_from_requires_python(python_requires))
 
+    version = pypi_info.get("version")
+    if version:
+        version = canonical_version(version)
+
     # Build the repodata entry
     entry = {
         "url": wheel_url.get("url", ""),
         "name": pypi_to_conda_name(pypi_info.get("name") or "", pypi_to_conda_name_mapping),
-        "version": pypi_info.get("version"),
+        "version": version,
         "build": "py3_none_any_0",
         "build_number": 0,
         "depends": depends_list,

@@ -17,6 +17,7 @@ from packaging.tags import parse_tag
 
 from ..license_files import copy_into_info_licenses, package_metadata_from_metadata_body
 from ..pypi_metadata import python_depend_from_requires_python
+from ..specifiers import canonical_version
 from ..translate import requires_to_conda
 from ..utils import sha256_base64url_to_hex
 
@@ -174,7 +175,7 @@ class MyWheelDestination(WheelDestination):
 
         # index.json — fn from wheel path; Tag and Build from WHEEL dist-info.
         package_name = str(source.distribution)
-        package_version = str(source.version)
+        package_version = canonical_version(str(source.version))
         wheel_filename = self.whl_full_path.name
 
         wheel_meta = HeaderParser().parsestr(source.read_dist_info("WHEEL"))

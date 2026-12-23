@@ -78,6 +78,24 @@ def test_specifier_bounds_to_conda_compatible_release_without_epoch():
     assert specifier_bounds_to_conda(SpecifierSet("~=2.2.1")) == "<2.3.0a0,>=2.2.1"
 
 
+@pytest.mark.parametrize(
+    "spec, expected",
+    [
+        pytest.param("==0.1.0-beta.33", "==0.1.0b33", id="dash-beta"),
+        pytest.param(">=1.0-RC1", ">=1.0rc1", id="dash-rc-uppercase"),
+        pytest.param("<2.0.post-1", "<2.0.post1a0", id="post-with-a0"),
+        pytest.param("~=1.4-beta.2", "<2.0a0,>=1.4b2", id="compatible-release"),
+        pytest.param(">=1!2.0-dev3", ">=1!2.0.dev3", id="epoch-dev"),
+        pytest.param("==1.0", "==1.0", id="keeps-trailing-zero"),
+        pytest.param("==1.0.0", "==1.0.0", id="keeps-trailing-zeros"),
+        pytest.param("==1.*", "==1.*", id="wildcard-untouched"),
+        pytest.param("===0.1.0-beta.33", "===0.1.0-beta.33", id="arbitrary-equality-untouched"),
+    ],
+)
+def test_specifier_bounds_to_conda_canonicalizes_versions(spec, expected):
+    assert specifier_bounds_to_conda(SpecifierSet(spec)) == expected
+
+
 def test_specifier_bounds_to_pep_440_ignores_real_prerelease():
     spec = SpecifierSet("<2.0a1")
     new_bounds = specifier_bounds_to_pep440(spec)

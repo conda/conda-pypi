@@ -176,6 +176,19 @@ def _write_wheel(
     return wheel_path
 
 
+def test_extract_whl_index_json_canonicalizes_versions(tmp_path: Path):
+    wheel_path = _write_wheel(
+        tmp_path, "demo", "1.0RC1", requires_dist=["eth-tester==0.1.0-beta.33"]
+    )
+    extract_whl_as_conda_pkg(wheel_path, tmp_path / "pkg")
+
+    index_data = json.loads((tmp_path / "pkg" / "info" / "index.json").read_text())
+
+    assert index_data["version"] == "1.0rc1"
+    assert index_data["fn"] == "demo-1.0RC1-py3-none-any.whl"
+    assert "eth-tester==0.1.0b33" in index_data["depends"]
+
+
 def test_extract_whl_index_json_depends_are_matchspec_safe(tmp_path: Path):
     """
     Depends in index.json have to parse with conda's MatchSpec.
