@@ -22,7 +22,7 @@ jobs:
     runs-on: ubuntu-slim
     steps:
       - name: Prepare Authors
-        uses: conda/actions/prepare-authors@a1d166f400edfdab4760d354644be1d36bf74f43 # v26.12.2
+        uses: conda/actions/prepare-authors@54b28d8881d43222449d098e55f04b40232ed554 # v26.12.3
         with:
           token: ${{ secrets.RELEASE_TOKEN }}
           since: tag
