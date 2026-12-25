@@ -1,0 +1,19 @@
+### Enhancements
+
+* <news item>
+
+### Bug fixes
+
+* Hide the `FutureWarning` that `conda pypi install` showed for packages with an outdated `Requires-Python` on PyPI, such as `>=3.6.*`. (#214)
+
+### Deprecations
+
+* <news item>
+
+### Docs
+
+* <news item>
+
+### Other
+
+* <news item>
