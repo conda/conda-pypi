@@ -4,7 +4,7 @@
 
 ### Bug fixes
 
-* Hide the `FutureWarning` that `conda pypi install` showed for packages with an outdated `Requires-Python` on PyPI, such as `>=3.6.*`. (#214)
+* Hide the `FutureWarning` that `conda pypi install` showed for packages with an outdated `Requires-Python` on PyPI, such as `>=3.6.*`. (#214 via #610)
 
 ### Deprecations
 
