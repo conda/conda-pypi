@@ -3,6 +3,7 @@ Fetch matching wheels from pypi.
 """
 
 import logging
+import warnings
 from collections.abc import Iterable
 from pathlib import Path
 
@@ -48,7 +49,16 @@ def find_package(finder: PackageFinder, package: str):
     requirement = conda_to_requires(spec)
     if not requirement:
         raise RuntimeError(f"Could not convert {package} to Python Requirement()!")
-    return finder.find_best_match(requirement)
+    with warnings.catch_warnings():
+        # Old releases on PyPI can have values like `Requires-Python: >=3.6.*`. unearth
+        # corrects them and warns, but there is nothing the user can do about it. The
+        # pattern matches its messages for `.*` suffixes and for local version labels.
+        warnings.filterwarnings(
+            "ignore",
+            message=".* can only be used with `==` or `!=` operators",
+            category=FutureWarning,
+        )
+        return finder.find_best_match(requirement)
 
 
 def find_and_fetch(finder: PackageFinder, target: Path, package: str) -> Path:
