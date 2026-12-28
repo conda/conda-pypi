@@ -4,7 +4,7 @@
 
 ### Bug fixes
 
-* Write canonical PEP 440 versions (e.g. `0.1.0-beta.33` -> `0.1.0b33`) in wheel repodata, converted `.conda` packages, direct-wheel `index.json`, and dependency constraints so conda orders them correctly. Arbitrary equality (`===`) and wildcard constraints are left unchanged. (#595)
+* Write canonical PEP 440 versions (e.g. `0.1.0-beta.33` -> `0.1.0b33`) in wheel repodata, converted `.conda` packages, direct-wheel `index.json`, and dependency constraints so conda orders them correctly. Arbitrary equality (`===`) and wildcard constraints are left unchanged. (#595 via #612)
 
 ### Deprecations
 
@@ -16,4 +16,4 @@
 
 ### Other
 
-* Require `packaging >=22`. (#595)
+* Require `packaging >=22`. (#595 via #612)
