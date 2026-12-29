@@ -1,8 +1,9 @@
 """PyPI ↔ conda package name mapping.
 
-The default table is ``grayskull_pypi_mapping.json`` (regro/grayskull). Keys are
-canonical PyPI names, resolved the same way as the table via
-:func:`packaging.utils.canonicalize_name`.
+The default table, ``grayskull_pypi_mapping.json``, is a copy of conda-forge's
+(conda-forge/conda-forge-bot-data), with missing names added from
+prefix-dev/parselmouth. Keys are canonical PyPI names, resolved the same way as
+the table via :func:`packaging.utils.canonicalize_name`.
 
 When a name is missing from the table, the conda name is derived from the
 original string: lowercase, underscores become hyphens, dots are unchanged.
