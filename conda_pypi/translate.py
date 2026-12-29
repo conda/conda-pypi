@@ -230,9 +230,9 @@ class CondaMetadata:
             getattr(distribution, "name", None) or distribution.metadata.get("name"),
             pypi_to_conda_name_mapping,
         )
-        version = getattr(distribution, "version", None) or distribution.metadata.get("version")
-        if version:
-            version = canonical_version(version)
+        version = canonical_version(
+            getattr(distribution, "version", None) or distribution.metadata.get("version")
+        )
 
         package_record = PackageRecord(
             build_number=build_number,

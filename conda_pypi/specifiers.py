@@ -2,16 +2,25 @@
 Responsible for PEP 440 <=> Conda Version conversions
 """
 
+from typing import overload
+
 from packaging.specifiers import SpecifierSet
 from packaging.utils import canonicalize_version
 from packaging.version import Version
 
 
-def canonical_version(version: str) -> str:
+@overload
+def canonical_version(version: None) -> None: ...
+@overload
+def canonical_version(version: str | Version) -> str: ...
+def canonical_version(version: str | Version | None) -> str | None:
     """Return the canonical PEP 440 spelling (``0.1.0-beta.33`` -> ``0.1.0b33``).
 
     Trailing zeros are kept; invalid versions are returned unchanged.
+    ``None`` is passed through.
     """
+    if version is None:
+        return None
     return canonicalize_version(version, strip_trailing_zero=False)
 
 

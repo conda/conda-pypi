@@ -175,7 +175,7 @@ class MyWheelDestination(WheelDestination):
 
         # index.json — fn from wheel path; Tag and Build from WHEEL dist-info.
         package_name = str(source.distribution)
-        package_version = canonical_version(str(source.version))
+        package_version = canonical_version(source.version)
         wheel_filename = self.whl_full_path.name
 
         wheel_meta = HeaderParser().parsestr(source.read_dist_info("WHEEL"))

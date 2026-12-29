@@ -95,15 +95,11 @@ def pypi_to_repodata(
     python_requires = pypi_info.get("requires_python")
     depends_list.append(python_depend_from_requires_python(python_requires))
 
-    version = pypi_info.get("version")
-    if version:
-        version = canonical_version(version)
-
     # Build the repodata entry
     entry = {
         "url": wheel_url.get("url", ""),
         "name": pypi_to_conda_name(pypi_info.get("name") or "", pypi_to_conda_name_mapping),
-        "version": version,
+        "version": canonical_version(pypi_info.get("version")),
         "build": "py3_none_any_0",
         "build_number": 0,
         "depends": depends_list,
