@@ -68,7 +68,12 @@ jobs:
           fetch-depth: 0
       - uses: prefix-dev/setup-pixi@9936258fee697aff89b3fed6ca1f80a382ef694e # v0.11.3
         with:
-          environments: ${{ env.PIXI_ENV_NAME }}
+          environments: ${{ matrix.pixi-env != 'canary' && env.PIXI_ENV_NAME || '' }}
+          run-install: ${{ matrix.pixi-env != 'canary' }}
+      - name: Use the newest conda canary build
+        # Old canary builds get deleted, so the locked one may be gone.
+        if: matrix.pixi-env == 'canary'
+        run: pixi update --no-install --environment test-canary conda
       - name: Fix Ubuntu configuration
         if: startswith(matrix.os, 'ubuntu-')
         run:
