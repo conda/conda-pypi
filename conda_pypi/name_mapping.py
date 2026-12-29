@@ -25,7 +25,10 @@ grayskull_pypi_mapping: dict[str, dict] = json.loads(
     pkgutil.get_data("conda_pypi", "grayskull_pypi_mapping.json") or "{}"
 )
 
-default_pypi_mapping: dict[str, dict] = dict(grayskull_pypi_mapping)
+# The table lacks this one: https://github.com/conda-forge/conda-forge-bot/issues/7014
+default_pypi_mapping: dict[str, dict] = grayskull_pypi_mapping | {
+    "backports-zstd": {"pypi_name": "backports-zstd", "conda_name": "backports.zstd"},
+}
 
 _to_pypi_name_map: dict[str, dict] = {}
 

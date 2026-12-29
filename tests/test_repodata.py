@@ -70,6 +70,7 @@ def test_pypi_to_conda_name_with_hyphens():
     """
     assert pypi_to_conda_name("huggingface-hub") == "huggingface_hub"
     assert pypi_to_conda_name("typing-extensions") == "typing_extensions"
+    assert pypi_to_conda_name("backports-zstd") == "backports.zstd"
     assert pypi_to_conda_name("scikit-learn") == "scikit-learn"
 
     # conda-forge dot names: unmapped fallback preserves dots (not PEP 503 canonical)
