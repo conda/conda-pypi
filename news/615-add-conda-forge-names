@@ -4,7 +4,7 @@
 
 ### Bug fixes
 
-* Map `backports-zstd` to conda-forge's `backports.zstd`. (#615)
+* Add 467 conda-forge names that the PyPI name table lacked or had outdated, such as `backports.zstd`. (#615)
 
 ### Deprecations
 

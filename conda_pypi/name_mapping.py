@@ -1,8 +1,8 @@
 """PyPI ↔ conda package name mapping.
 
-The default table is ``grayskull_pypi_mapping.json`` (regro/grayskull). Keys are
-canonical PyPI names, resolved the same way as the table via
-:func:`packaging.utils.canonicalize_name`.
+The default table is ``grayskull_pypi_mapping.json`` (regro/grayskull, with
+missing names added from prefix-dev/parselmouth). Keys are canonical PyPI names,
+resolved the same way as the table via :func:`packaging.utils.canonicalize_name`.
 
 When a name is missing from the table, the conda name is derived from the
 original string: lowercase, underscores become hyphens, dots are unchanged.
@@ -25,10 +25,7 @@ grayskull_pypi_mapping: dict[str, dict] = json.loads(
     pkgutil.get_data("conda_pypi", "grayskull_pypi_mapping.json") or "{}"
 )
 
-# The table lacks this one: https://github.com/conda-forge/conda-forge-bot/issues/7014
-default_pypi_mapping: dict[str, dict] = grayskull_pypi_mapping | {
-    "backports-zstd": {"pypi_name": "backports-zstd", "conda_name": "backports.zstd"},
-}
+default_pypi_mapping: dict[str, dict] = dict(grayskull_pypi_mapping)
 
 _to_pypi_name_map: dict[str, dict] = {}
 
