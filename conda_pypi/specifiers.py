@@ -2,8 +2,26 @@
 Responsible for PEP 440 <=> Conda Version conversions
 """
 
+from typing import overload
+
 from packaging.specifiers import SpecifierSet
+from packaging.utils import canonicalize_version
 from packaging.version import Version
+
+
+@overload
+def canonical_version(version: None) -> None: ...
+@overload
+def canonical_version(version: str | Version) -> str: ...
+def canonical_version(version: str | Version | None) -> str | None:
+    """Return the canonical PEP 440 spelling (``0.1.0-beta.33`` -> ``0.1.0b33``).
+
+    Trailing zeros are kept; invalid versions are returned unchanged.
+    ``None`` is passed through.
+    """
+    if version is None:
+        return None
+    return canonicalize_version(version, strip_trailing_zero=False)
 
 
 def specifier_bounds_to_conda(specifier: SpecifierSet) -> str:
@@ -19,19 +37,27 @@ def specifier_bounds_to_conda(specifier: SpecifierSet) -> str:
     Converts PEP 440 comparative operator ``~=`` Specifiers to Conda equivalent. For example: ``~=X.Y.Z``
     becomes ``<X.(Y + 1).0a0,>=X.Y.Z``. Matches all versions greater than or equal to original version as
     long as the release segments above the last stay the same.
+
+    Versions are written in canonical PEP 440 form so conda orders them correctly,
+    except for arbitrary equality (``===``) and wildcard (``.*``) bounds, which are
+    string/prefix matches and keep their original spelling.
     """
 
     bounds = []
     for spec in sorted(specifier, key=str):
-        new_bound = f"{spec.operator}{spec.version}"
-        if spec.operator == "<" and not Version(spec.version).is_prerelease:
+        if spec.operator == "===" or spec.version.endswith(".*"):
+            spec_version = spec.version
+        else:
+            spec_version = canonical_version(spec.version)
+        new_bound = f"{spec.operator}{spec_version}"
+        if spec.operator == "<" and not Version(spec_version).is_prerelease:
             new_bound += "a0"
         if spec.operator == "~=":
-            version = Version(spec.version)
+            version = Version(spec_version)
             epoch = f"{version.epoch}!" if version.epoch else ""
             segments = list(version.release)
             segments[-2] += 1
-            new_bound = f"<{epoch}{'.'.join(str(release_segment) for release_segment in segments[:-1])}.0a0,>={spec.version}"
+            new_bound = f"<{epoch}{'.'.join(str(release_segment) for release_segment in segments[:-1])}.0a0,>={spec_version}"
 
         bounds.append(new_bound)
 

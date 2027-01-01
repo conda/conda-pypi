@@ -3,6 +3,7 @@
 import logging
 
 import pytest
+from conda.auxlib.ish import dals
 from conda.exceptions import ArgumentError
 
 from conda_pypi import __version__
@@ -251,6 +252,23 @@ def test_about_extra_recipe_records_name_version_build():
     assert about["extra"]["recipe"]["name"] == "demo"
     assert about["extra"]["recipe"]["version"] == "1.0.0"
     assert about["extra"]["recipe"]["build"] == "pypi_0"
+
+
+def test_from_distribution_canonicalizes_version():
+    dist = FileDistribution(
+        dals(
+            """
+            Metadata-Version: 2.1
+            Name: demo
+            Version: 0.1.0-beta.33
+
+            """
+        )
+    )
+    metadata = CondaMetadata.from_distribution(dist)
+    assert metadata.package_record.version == "0.1.0b33"
+    assert metadata.package_record.stem == "demo-0.1.0b33-pypi_0"
+    assert metadata.about["extra"]["recipe"]["version"] == "0.1.0b33"
 
 
 def test_about_extra_generator_records_conda_pypi_version():

@@ -42,6 +42,32 @@ def test_pypi_to_repodata_includes_CEP44_dependency_extras():
     assert any("httpx>=0.24[extras=[cli]]" in d for d in entry["depends"])
 
 
+def test_pypi_to_repodata_canonicalizes_versions():
+    filename = "web3-0.1.0-beta.33-py3-none-any.whl"
+    pypi_data = {
+        "urls": [
+            {
+                "packagetype": "bdist_wheel",
+                "filename": filename,
+                "url": f"https://example.invalid/{filename}",
+                "digests": {},
+                "size": 0,
+            }
+        ],
+        "info": {
+            "name": "web3",
+            "version": "0.1.0-beta.33",
+            "requires_dist": ["eth-tester==0.1.0-beta.33"],
+        },
+    }
+    entry = pypi_to_repodata(pypi_data)
+    assert entry is not None
+    assert entry["version"] == "0.1.0b33"
+    assert "eth-tester==0.1.0b33" in entry["depends"]
+    assert entry["fn"] == filename
+    assert entry["url"] == f"https://example.invalid/{filename}"
+
+
 def test_pypi_to_repodata_entry_minimal():
     pypi_data = {
         "urls": [
